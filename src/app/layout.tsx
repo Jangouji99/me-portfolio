@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/styles/globals.css";
+import { ReactLenis } from "@/utils/lenis";
+import { fontArchivo, fontInter } from "@/config/fonts";
+import Footer from "@/components/footer/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -23,12 +16,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning className={`${fontInter.variable} ${fontArchivo.variable}`}>
+      <ReactLenis options={{
+        duration: 1.5
+      }} root>
+        <body
+          className="antialiased"
+          suppressHydrationWarning
+        >
+          {children}
+          <Footer />
+        </body>
+      </ReactLenis>
+
     </html>
   );
 }
